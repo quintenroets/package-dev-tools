@@ -1,6 +1,8 @@
 from dataclasses import dataclass, field
 
-from package_dev_tools.models import Path
+from superpathlib import Path
+
+from package_dev_tools.utils import paths
 
 
 @dataclass
@@ -18,7 +20,5 @@ class WorkflowsCleaner:
         This action removes them from newly instantiated projects
         derived from the template repository.
         """
-        workflows_folder = self.path / Path.workflows
         for name in self.template_only_workflows:
-            workflow_file = workflows_folder / name
-            workflow_file.unlink(missing_ok=True)
+            (self.path / paths.workflows / name).unlink(missing_ok=True)

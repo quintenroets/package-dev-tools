@@ -1,8 +1,7 @@
 from dataclasses import dataclass, field
 
 from slugify import slugify
-
-from package_dev_tools.models import Path
+from superpathlib import Path
 
 
 @dataclass

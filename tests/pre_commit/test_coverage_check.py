@@ -1,10 +1,10 @@
 import re
 
 import pytest
+from superpathlib import Path
 
-from package_dev_tools.models import Path
 from package_dev_tools.pre_commit.check_coverage import check_coverage
-from package_dev_tools.utils import git
+from package_dev_tools.utils import git, paths
 from package_dev_tools.utils.badge import Badge, BadgeUpdater
 
 untested_file_name = "untested_file.py"
@@ -47,7 +47,7 @@ def test_missing_results_detected() -> None:
 
 
 def test_badge_missing_in_readme_indicated(repository_path: Path) -> None:
-    (repository_path / Path.readme.name).text = ""
+    (repository_path / paths.readme).text = ""
     with pytest.raises(Exception, match=re.escape("README has no Coverage badge yet.")):
         check_coverage()
 

@@ -3,7 +3,6 @@ from dataclasses import dataclass
 
 from superpathlib import Path
 
-from package_dev_tools import models
 from package_dev_tools.actions.instantiate_new_project import ProjectInstantiator
 from package_dev_tools.utils import git
 
@@ -35,8 +34,7 @@ class Merger:  # pragma: nocover
             )
 
     def instantiate(self, path: Path) -> None:
-        path_with_methods = models.Path(path)
-        ProjectInstantiator(project_name=self.repository, path=path_with_methods).run()
+        ProjectInstantiator(project_name=self.repository, path=path).run()
 
     def create_branch_with(self, path: Path, name: str = "branch") -> None:
         git.capture_output(self.template_directory, "checkout -B", name, "main")

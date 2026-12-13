@@ -1,6 +1,6 @@
 import pytest
+from superpathlib import Path
 
-from package_dev_tools.models import Path
 from package_dev_tools.utils.package import PackageInfo
 
 

@@ -19,5 +19,4 @@
   fail_fast: true
 - entry: check-coverage
 - entry: check-shields
-- entry: check-version
 - entry: check-import

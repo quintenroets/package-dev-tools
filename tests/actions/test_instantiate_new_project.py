@@ -1,18 +1,17 @@
 import cli
 import pytest
+from superpathlib import Path
 
 from package_dev_tools.actions.instantiate_new_project import ProjectInstantiator
-from package_dev_tools.models import Path
+from package_dev_tools.utils import paths
 
 
 @pytest.mark.usefixtures("repository_path")
 def test_instantiate_new_project() -> None:
     project_name = "package-dev-tools"
     ProjectInstantiator(project_name=project_name).run()
-    info = Path("pyproject.toml").text
-    assert project_name in info
-    readme = Path("README.md").text
-    assert "=" not in readme
+    assert project_name in Path("pyproject.toml").text
+    assert "=" not in paths.readme.text
 
 
 @pytest.mark.usefixtures("repository_path")

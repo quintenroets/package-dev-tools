@@ -7,6 +7,7 @@ from typing import Any, ClassVar
 
 from superpathlib import Path
 
+from . import paths
 from .python_versions import PythonVersions
 
 
@@ -38,13 +39,12 @@ class PackageInfo:
 
     @property
     def supported_operating_systems(self) -> Iterator[str]:
-        workflow_path = self.path / ".github" / "workflows" / "build.yml"
-        workflow = typing.cast("dict[str, Any]", workflow_path.yaml)
+        workflow: dict[str, Any] = (self.path / paths.workflows / "build.yml").yaml
         matrices = (
             job.get("strategy", {}).get("matrix", {})
             for job in workflow["jobs"].values()
         )
-        entries = next(matrix["os"] for matrix in matrices if "os" in matrix)
-        for entry in typing.cast("list[str]", entries):
+        entries: list[str] = next(matrix["os"] for matrix in matrices if "os" in matrix)
+        for entry in entries:
             operating_system = entry.removesuffix("-latest")
             yield self.os_mapper.get(operating_system, operating_system)
