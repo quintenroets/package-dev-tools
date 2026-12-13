@@ -2,13 +2,11 @@ import os
 import shutil
 from collections.abc import Iterator
 from functools import cache
-from typing import cast
 
 import cli
 from package_utils.secrets_ import load_secret
-from simple_classproperty import classproperty
+from superpathlib import Path
 
-from package_dev_tools.models import Path
 from package_dev_tools.utils import git
 
 
@@ -26,16 +24,7 @@ running_on_windows = os.name == "nt"
 bin_name = "Scripts" if running_on_windows else "bin"
 pip = "pip.exe" if running_on_windows else "pip"
 coverage = "coverage.exe" if running_on_windows else "coverage"
-
-
-class Paths:
-    @classproperty
-    def cache(cls) -> Path:
-        return cast("Path", Path.HOME / ".cache" / "pytest-package-dev-tools")
-
-    @classproperty
-    def dev_env(cls) -> Path:  # pragma: nocover, cached
-        return cast("Path", cls.cache / "test_repository_dev_env")
+cache_directory = Path.home() / ".cache" / "pytest-package-dev-tools"
 
 
 def generate_coverage_results(path: Path) -> None:  # pragma: nocover, cached
@@ -45,10 +34,11 @@ def generate_coverage_results(path: Path) -> None:  # pragma: nocover, cached
 
 
 def prepare_bin_path(repository_path: Path) -> Path:  # pragma: nocover, cached
-    bin_path = Paths.dev_env / bin_name
+    dev_env = cache_directory / "test_repository_dev_env"
+    bin_path = dev_env / bin_name
     if not (bin_path / coverage).exists():
-        create_bin_path(Paths.dev_env, repository_path)
-    return cast("Path", bin_path)
+        create_bin_path(dev_env, repository_path)
+    return bin_path
 
 
 def create_bin_path(
@@ -60,10 +50,12 @@ def create_bin_path(
     package_dev_tools_root = Path(__file__).parent.parent
     cli.capture_output(bin_path / pip, "install", "-e", package_dev_tools_root)
     cli.capture_output(bin_path / pip, "install", "-e", ".[dev]", cwd=repository_path)
+    # remove once classproperty is gone from template
+    cli.capture_output(bin_path / pip, "install", "superpathlib==2.1.2")
 
 
 def locate_processed_repository() -> Path:
-    cache_path = cast("Path", Paths.cache / "python-package-template-processed")
+    cache_path = cache_directory / "python-package-template-processed"
     if not (cache_path / "pyproject.toml").exists():  # pragma: nocover, cached
         create_processed_repository(cache_path)
     return cache_path
@@ -87,10 +79,10 @@ def download_repository(
 
 
 def locate_cached_checkout(name: str, commit: str) -> Path:
-    cache_path = Paths.cache / f"{name}-{commit[:8]}"
+    cache_path = cache_directory / f"{name}-{commit[:8]}"
     if not (cache_path / ".git").exists():  # pragma: nocover, cached
         download_to_cache(cache_path, name, commit)
-    return cast("Path", cache_path)
+    return cache_path
 
 
 def download_to_cache(  # pragma: nocover, cached

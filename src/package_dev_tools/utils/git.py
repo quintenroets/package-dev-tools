@@ -3,8 +3,7 @@ from collections.abc import Iterator
 from typing import Any
 
 import cli
-
-from package_dev_tools.models import Path
+from superpathlib import Path
 
 
 def clone(url: str, path: os.PathLike[str], *options: object) -> None:
@@ -16,8 +15,8 @@ def commit(root: os.PathLike[str], message: str, *, allow_empty: bool = False) -
     capture_output(root, f"commit {options} -m", message)
 
 
-def generate_files(root: os.PathLike[str]) -> Iterator[Path]:
-    return (Path(root) / path for path in generate_relative_files(root))
+def generate_files(root: os.PathLike[str], *patterns: str) -> Iterator[Path]:
+    return (Path(root) / path for path in generate_relative_files(root, *patterns))
 
 
 def generate_relative_files(root: os.PathLike[str], *patterns: str) -> Iterator[Path]:

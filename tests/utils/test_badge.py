@@ -1,6 +1,6 @@
 import pytest
 
-from package_dev_tools.models import Path
+from package_dev_tools.utils import paths
 from package_dev_tools.utils.badge import Badge, BadgeUpdater
 
 
@@ -17,9 +17,9 @@ def test_readme_content_preserved() -> None:
     badge = create_python_version_badge(9)
     new_badge = create_python_version_badge(100)
     BadgeUpdater(badge).run()
-    readme = Path.readme.text
+    readme = paths.readme.text
     BadgeUpdater(new_badge).run()
-    assert Path.readme.text == readme.replace(badge.line, new_badge.line)
+    assert paths.readme.text == readme.replace(badge.line, new_badge.line)
 
 
 def create_python_version_badge(version: int) -> Badge:

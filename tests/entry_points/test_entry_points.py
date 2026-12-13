@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import pytest
 from package_dev_utils.tests.args import cli_args, no_cli_args
+from superpathlib import Path
 
 from package_dev_tools.cli import (
     check_coverage,
@@ -17,7 +18,6 @@ from package_dev_tools.cli import (
     sync_template,
     trigger_template_sync,
 )
-from package_dev_tools.models import Path
 from package_dev_tools.pre_commit import check_import
 from tests import environment
 

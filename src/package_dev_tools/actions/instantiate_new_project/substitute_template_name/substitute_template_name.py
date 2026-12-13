@@ -1,11 +1,11 @@
+import contextlib
 import urllib.parse
-from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 from slugify import slugify
+from superpathlib import Path
 
-from package_dev_tools.models import Path
-from package_dev_tools.utils import git
+from package_dev_tools.utils import git, paths
 from package_dev_tools.utils.package import PackageInfo
 
 from .project import Project
@@ -56,27 +56,19 @@ class NameSubstitutor:
         return package_slug
 
     def run(self) -> None:
-        for path in self.generate_paths_to_substitute():
-            if path.has_text_content:
+        files = git.generate_files(self.path, f":!{paths.workflows.as_posix()}")
+        for path in files:
+            if path.is_file():
                 self.substitute_content(path)
-            self.substitute_name(path)
+                self.substitute_name(path)
 
     def substitute_content(self, path: Path) -> None:
-        content = path.text
-        if any(to_replace in content for to_replace in self.substitutions):
-            for original, replacement in self.substitutions.items():
-                content = content.replace(original, replacement)
-            path.text = content
-
-    def generate_paths_to_substitute(self) -> Iterator[Path]:
-        workflows_folder = self.path / ".github" / "workflows"
-        for path in git.generate_files(self.path):
-            # Modifying workflow files requires additional permissions.
-            # Therefore, we don't do substitute those
-            is_workflow = path.is_relative_to(workflows_folder)
-            is_file = path.is_file()
-            if not is_workflow and is_file:
-                yield path
+        with contextlib.suppress(UnicodeDecodeError):
+            content = path.text
+            if any(to_replace in content for to_replace in self.substitutions):
+                for original, replacement in self.substitutions.items():
+                    content = content.replace(original, replacement)
+                path.text = content
 
     def substitute_name(self, path: Path) -> None:
         if any(name == self.template_project.package_name for name in path.parts):

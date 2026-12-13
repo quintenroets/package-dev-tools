@@ -4,8 +4,8 @@ from io import StringIO
 import cli
 from coverage import Coverage
 from coverage.results import should_fail_under
+from superpathlib import Path
 
-from package_dev_tools.models import Path
 from package_dev_tools.utils import git
 from package_dev_tools.utils.badge import Badge, BadgeUpdater
 

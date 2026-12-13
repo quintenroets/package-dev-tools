@@ -1,9 +1,9 @@
 import pytest
+from superpathlib import Path
 
 from package_dev_tools.actions.instantiate_new_project.substitute_template_name import (
     NameSubstitutor,
 )
-from package_dev_tools.models import Path
 from package_dev_tools.utils import git
 
 

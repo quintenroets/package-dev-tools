@@ -3,8 +3,8 @@ from unittest.mock import Mock, patch
 
 import coverage.files
 import pytest
+from superpathlib import Path
 
-from package_dev_tools.models import Path
 from tests import environment
 
 

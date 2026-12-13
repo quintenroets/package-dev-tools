@@ -3,9 +3,9 @@ from collections.abc import Iterator
 from unittest.mock import MagicMock, patch
 
 import pytest
+from superpathlib import Path
 
 from package_dev_tools.actions.template_sync.sync import TemplateSyncer
-from package_dev_tools.models import Path
 from tests import environment
 
 syncer_path = "package_dev_tools.actions.template_sync.sync.TemplateSyncer"

@@ -1,5 +1,6 @@
+from superpathlib import Path
+
 from package_dev_tools.actions.template_sync.merge import Merger
-from package_dev_tools.models import Path
 from package_dev_tools.utils import git
 
 
