@@ -25,7 +25,7 @@ dependencies = [
     "pytest >=9.0.2, <10",
 
     # formatting binaries, stricter version range
-    "mypy >= 2.4, < 2.5",
+    "mypy >= 2.4, < 2.6",
     "ruff >=0.16.10, <0.17"
 ]
 
